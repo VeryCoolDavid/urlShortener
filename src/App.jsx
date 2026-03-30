@@ -1,14 +1,12 @@
-
-import './App.css'
+import "./App.css";
+import { Button } from "@/components/ui/button";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-     <div><h1>HELLO</h1></div>
-    </>
-  )
+    <div className="flex min-h-svh flex-col items-center justify-center">
+      <Button>Button</Button>
+    </div>
+  );
 }
 
-export default App
+export default App;
