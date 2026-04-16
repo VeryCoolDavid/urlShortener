@@ -1,11 +1,55 @@
+import { createBrowserRouter, Link, RouterProvider } from "react-router-dom";
 import "./App.css";
-import { Button } from "@/components/ui/button";
+import AppLayout from "./layouts/app-layout";
+import LandingPage from "./pages/landing";
+import Dashboard from "./pages/dashboard";
+import Auth from "./pages/auth";
+import RedirectPage from "./pages/redirect";
+import LinkPage from "./pages/link";
+import UrlProvider from "./context";
+import RequireAuth from "./components/require-auth";
+
+const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      {
+        path: "/",
+        element: <LandingPage />,
+      },
+      {
+        path: "/dashboard",
+        element: (
+          <RequireAuth>
+            <Dashboard />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: "/auth",
+        element: <Auth />,
+      },
+      {
+        path: "/link/:id",
+        element: (
+          <RequireAuth>
+            <LinkPage />
+          </RequireAuth>
+        ),
+      },
+      {
+        path: "/:id",
+        element: <RedirectPage />,
+      },
+    ],
+  },
+]);
 
 function App() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center">
-      <Button>Button</Button>
-    </div>
+    <UrlProvider>
+      <RouterProvider router={router} />
+    </UrlProvider>
   );
 }
 
